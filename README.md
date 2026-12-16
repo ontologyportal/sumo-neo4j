@@ -14,7 +14,7 @@ carry every other axiom along as text, linked to the terms it uses.  **The SUO-K
 | `Merge-Mid.cypher` | `Merge.kif` + `Mid-level-ontology.kif` | 3,749 | 5,567 | 31,456 | 31 |
 | `SUMO.cypher` | Merge, Mid-level and 54 domain ontologies (56 files) | 26,079 | 37,484 | 163,144 | 98 |
 
-Translated from [ontologyportal/sumo@12426cd7](https://github.com/ontologyportal/sumo/commit/12426cd7)
+Translated from [ontologyportal/sumo@d1ed0e20](https://github.com/ontologyportal/sumo/commit/d1ed0e20)
 by `sumo translate --neo4j` in [sigma-rs](https://github.com/ontologyportal/sigma-rs).
 `SHA256SUMS` lists the files' checksums.
 
