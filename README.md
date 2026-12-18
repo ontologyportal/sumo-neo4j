@@ -10,11 +10,11 @@ carry every other axiom along as text, linked to the terms it uses.  **The SUO-K
 
 | file | source | term nodes | axiom nodes | relationships | relationship types |
 |---|---|---:|---:|---:|---:|
-| `Merge.cypher` | `Merge.kif` (the upper ontology) | 1,311 | 2,141 | 10,740 | 15 |
-| `Merge-Mid.cypher` | `Merge.kif` + `Mid-level-ontology.kif` | 3,749 | 5,567 | 31,456 | 31 |
-| `SUMO.cypher` | Merge, Mid-level and 54 domain ontologies (56 files) | 26,079 | 37,484 | 163,144 | 98 |
+| `Merge.cypher` | `Merge.kif` (the upper ontology) | 1,311 | 2,145 | 10,757 | 15 |
+| `Merge-Mid.cypher` | `Merge.kif` + `Mid-level-ontology.kif` | 3,750 | 5,572 | 31,481 | 31 |
+| `SUMO.cypher` | Merge, Mid-level and 54 domain ontologies (56 files) | 26,044 | 37,534 | 163,982 | 98 |
 
-Translated from [ontologyportal/sumo@d1ed0e20](https://github.com/ontologyportal/sumo/commit/d1ed0e20).
+Translated from [ontologyportal/sumo@ab5c8006](https://github.com/ontologyportal/sumo/commit/ab5c8006).
 `SHA256SUMS` lists the files' checksums.  The translator that writes them is the Node.js
 package in this repository (see [Regenerating](#regenerating)), which reads SUMO through
 [sigmakee](https://www.npmjs.com/package/sigmakee), the WebAssembly build of
@@ -29,8 +29,8 @@ cypher-shell -u neo4j -p PASSWORD -f SUMO.cypher
 ```
 
 The script creates two uniqueness constraints, then the nodes, then the relationships, in
-batches of 1,000 rows per transaction.  In testing `Merge.cypher` loaded in about 10
-seconds and `SUMO.cypher` in under 3 minutes.  Load only one of the three files into a
+batches of 1,000 rows per transaction.  In testing `Merge.cypher` loaded in 10 to 20
+seconds and `SUMO.cypher` in 3 to 4 minutes.  Load only one of the three files into a
 database: they overlap.
 
 ## The graph
