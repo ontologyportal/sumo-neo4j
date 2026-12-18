@@ -14,9 +14,11 @@ carry every other axiom along as text, linked to the terms it uses.  **The SUO-K
 | `Merge-Mid.cypher` | `Merge.kif` + `Mid-level-ontology.kif` | 3,749 | 5,567 | 31,456 | 31 |
 | `SUMO.cypher` | Merge, Mid-level and 54 domain ontologies (56 files) | 26,079 | 37,484 | 163,144 | 98 |
 
-Translated from [ontologyportal/sumo@d1ed0e20](https://github.com/ontologyportal/sumo/commit/d1ed0e20)
-by `sumo translate --neo4j` in [sigma-rs](https://github.com/ontologyportal/sigma-rs).
-`SHA256SUMS` lists the files' checksums.
+Translated from [ontologyportal/sumo@d1ed0e20](https://github.com/ontologyportal/sumo/commit/d1ed0e20).
+`SHA256SUMS` lists the files' checksums.  The translator that writes them is the Node.js
+package in this repository (see [Regenerating](#regenerating)), which reads SUMO through
+[sigmakee](https://www.npmjs.com/package/sigmakee), the WebAssembly build of
+[sigma-rs](https://github.com/ontologyportal/sigma-rs).
 
 ## Loading
 
@@ -70,6 +72,46 @@ Each script was loaded with `cypher-shell` into an empty Neo4j Community 2026.11
 database.  All three loaded without errors, and the numbers of term nodes, axiom nodes,
 relationships and relationship types in the database equal the exporter's own counts
 above.
+
+## Regenerating
+
+`sumo-neo4j` needs Node.js 22 or later and `sigmakee` 2.4.5 or later (the first release
+with `Session.rootSentenceSources()`).  From this directory:
+
+```bash
+npm install
+npm test
+```
+
+Then, from a clone of [ontologyportal/sumo](https://github.com/ontologyportal/sumo):
+
+```bash
+npx sumo-neo4j -o Merge.cypher Merge.kif
+npx sumo-neo4j -o Merge-Mid.cypher Merge.kif Mid-level-ontology.kif
+```
+
+(run `npx` from this directory, or `npm install -g` it, or give the path to
+`bin/sumo-neo4j.js`).  Arguments are KIF files or directories, whose `.kif` files are
+all loaded.  `-o FILE` writes to a file instead of standard output, `-b N` sets the rows
+per `UNWIND` statement (default 1,000), `-u PREFIX` sets the prefix of each term's `url`
+and `--no-url` leaves it out.  The counts are printed to standard error, after any load
+diagnostics (`-q` hides those).  For `SUMO.cypher`, pass every constituent of the `SUMO`
+knowledge base in Sigma's `config.xml`.
+
+The translator can also be used as a library:
+
+```js
+import { loadKb, toNeo4j } from "sumo-neo4j";
+
+const { kb } = await loadKb(["Merge.kif"]);
+const { text, stats } = toNeo4j(kb, { batchSize: 500 });
+```
+
+`toNeo4j` takes any `sigmakee/sdk` `Session` with the KB loaded.
+
+This package replaces the `sumo translate --neo4j` exporter that was proposed for
+sigma-rs.  On current SUMO it writes the same scripts byte for byte, apart from the
+first comment line, which names the program that wrote it.
 
 ## Differences from Sigma's earlier Neo4j export
 

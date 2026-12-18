@@ -1,0 +1,37 @@
+{
+  "name": "sumo-neo4j",
+  "version": "1.0.0",
+  "description": "Translate SUMO (SUO-KIF) to a Cypher script that loads it into Neo4j as a property graph, using sigmakee",
+  "license": "GPL-3.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "sumo-neo4j": "./bin/sumo-neo4j.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "sigmakee": "^2.4.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ontologyportal/sumo-neo4j.git"
+  },
+  "keywords": [
+    "sumo",
+    "suo-kif",
+    "neo4j",
+    "cypher",
+    "ontology"
+  ]
+}
